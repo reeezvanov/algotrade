@@ -1,0 +1,28 @@
+[
+    {
+        "id": "test_buy_order_eat_one_lvl",
+        "place_order_schema": {
+            "exchange": "bybit",
+            "symbol": "NONEXISTUSDT",
+            "type": "market",
+            "side": "buy",
+            "quantity": "1.0",
+            "price": null,
+            "take_profit": "120000",
+            "stop_loss": null
+        },
+        "init_asks": [
+            ["130000", "1"]
+        ],
+        "init_bids": [
+            ["90000", "1"]
+        ],
+        "test_asks": [
+            ["130000", "0"],
+            ["120000", "1"]
+        ],
+        "test_bids": [
+        ],
+        "expected_triggered_by": "tp"
+    }
+]

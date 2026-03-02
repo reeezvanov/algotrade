@@ -1,0 +1,146 @@
+x-phantomtrade: &phantomtrade
+  build: .
+  image: phantomtrade:1.0.0
+  env_file: .docker.env
+
+services:
+  redis:
+    image: redis:7.4.5-bookworm
+    container_name: redis
+    expose:
+      - 6379
+    ports:
+      - 6379:6379
+    volumes:
+      - ./conf/redis.conf:/etc/redis/redis.conf
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 1s
+      timeout: 3s
+      retries: 10
+
+  postgresql:
+    image: postgres:17.5-bookworm
+    container_name: postgresql
+    env_file: .docker.env
+    expose:
+      - 5432
+    ports:
+      - 15432:5432
+    volumes:
+      - ./conf/postgresql.conf:/etc/postgresql/postgresql.conf
+      - postgresql_data:/var/lib/postgresql/data
+    command: postgres -c config_file=/etc/postgresql/postgresql.conf
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$PG_USER -d $$PG_DB"]
+      interval: 1s
+      timeout: 3s
+      retries: 10
+
+  migrations:
+    <<: *phantomtrade
+    container_name: migrations
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    command: alembic upgrade head
+    restart: "no"
+
+  taskiq_worker:
+    <<: *phantomtrade
+    container_name: taskiq_worker
+    depends_on:
+      redis:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+    command: taskiq worker settings:broker src.core.tasks -w 4
+
+  taskiq_scheduler:
+    <<: *phantomtrade
+    container_name: taskiq_scheduler
+    depends_on:
+      redis:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+    command: taskiq scheduler settings:scheduler src.core.tasks
+
+  order_manager:
+    <<: *phantomtrade
+    container_name: order_manager
+    depends_on:
+      symstatus_syncer:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+    expose:
+      - 8000
+    ports:
+      - "8000:8000"
+    command: uvicorn src.apps.order_manager.api:app --host 0.0.0.0 --port 8000
+
+  order_simulator:
+    <<: *phantomtrade
+    container_name: order_simulator
+    depends_on:
+      symstatus_syncer:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+    command: python -m src.apps.order_simulator.app
+
+  orderbook_watcher_bybit:
+    <<: *phantomtrade
+    container_name: orderbook_watcher_bybit
+    depends_on:
+      symstatus_syncer:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+    command: python -m src.apps.orderbook_watcher.app -e bybit -n 10
+
+  symstatus_syncer:
+    <<: *phantomtrade
+    container_name: symstatus_syncer
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: python -m src.apps.symstatus_syncer.app
+    healthcheck:
+      test: ["CMD", "python", "-m", "src.apps.symstatus_syncer.healthcheck"]
+      interval: 3s
+      timeout: 5s
+      retries: 10
+
+  # prometheus:
+  #   image: prom/prometheus:v3.9.1
+  #   container_name: prometheus
+  #   expose:
+  #     - 9090
+  #   volumes:
+  #     - ./conf/prometheus.yml:/etc/prometheus/prometheus.yml
+  #     - prometheus_data:/prometheus
+  #   command:
+  #     - "--config.file=/etc/prometheus/prometheus.yml"
+  #     - "--storage.tsdb.path=/prometheus"
+
+  # grafana:
+  #   image: grafana/grafana:12.3
+  #   container_name: grafana
+  #   expose:
+  #     - 3000
+  #   ports:
+  #     - "3000:3000"
+  #   volumes:
+  #     - grafana_data:/var/lib/grafana
+  #     - ./conf/grafana/datasources.yml:/etc/grafana/provisioning/datasources/datasources.yml
+  #   depends_on:
+  #     - prometheus
+
+volumes:
+  postgresql_data:
+  redis_data:
+  prometheus_data:
+  grafana_data:

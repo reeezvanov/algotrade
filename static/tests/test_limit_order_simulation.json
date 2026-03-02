@@ -1,0 +1,429 @@
+[
+    {
+        "id": "test_buy_limit_trigger_exact_price",
+        "order_quantity": "0.5",
+        "order_side": "buy",
+        "order_price": "100000",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "60000",
+        "init_asks": [
+            ["110000", "1"]
+        ],
+        "init_bids": [
+            ["90000", "1"]
+        ],
+        "test_asks": [
+            ["100000", "1"],
+            ["110000", "0"]
+        ],
+        "test_bids": [
+            ["80000", "1"],
+            ["90000", "0"]
+        ],
+        "expected_status_after_place": "pending",
+        "expected_status_after_test_quotes": "filled",
+        "expected_quantity_filled": "0.5",
+        "expected_base_asset_balance": "1.5",
+        "expected_quote_asset_balance": "10000"
+    },
+    {
+        "id": "test_buy_limit_trigger_better_price",
+        "order_quantity": "0.5",
+        "order_side": "buy",
+        "order_price": "100000",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "60000",
+        "init_asks": [
+            ["110000", "1"]
+        ],
+        "init_bids": [
+            ["90000", "1"]
+        ],
+        "test_asks": [
+            ["90000", "1"],
+            ["110000", "0"]
+        ],
+        "test_bids": [
+            ["70000", "1"],
+            ["90000", "0"]
+        ],
+        "expected_status_after_place": "pending",
+        "expected_status_after_test_quotes": "filled",
+        "expected_quantity_filled": "0.5",
+        "expected_base_asset_balance": "1.5",
+        "expected_quote_asset_balance": "15000"
+    },
+    {
+        "id": "test_buy_limit_trigger_exact_price_mul_lvls",
+        "order_quantity": "0.5",
+        "order_side": "buy",
+        "order_price": "100000",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "60000",
+        "init_asks": [
+            ["110000", "1"]
+        ],
+        "init_bids": [
+            ["90000", "1"]
+        ],
+        "test_asks": [
+            ["100000", "0.25"],
+            ["90000", "0.25"],
+            ["110000", "0"]
+        ],
+        "test_bids": [
+            ["80000", "1"],
+            ["90000", "0"]
+        ],
+        "expected_status_after_place": "pending",
+        "expected_status_after_test_quotes": "filled",
+        "expected_quantity_filled": "0.5",
+        "expected_base_asset_balance": "1.5",
+        "expected_quote_asset_balance": "12500"
+    },
+    {
+        "id": "test_buy_limit_trigger_better_price_mul_lvls",
+        "order_quantity": "0.5",
+        "order_side": "buy",
+        "order_price": "100000",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "60000",
+        "init_asks": [
+            ["110000", "1"]
+        ],
+        "init_bids": [
+            ["90000", "1"]
+        ],
+        "test_asks": [
+            ["90000", "0.25"],
+            ["80000", "0.25"],
+            ["110000", "0"]
+        ],
+        "test_bids": [
+            ["70000", "1"],
+            ["90000", "0"]
+        ],
+        "expected_status_after_place": "pending",
+        "expected_status_after_test_quotes": "filled",
+        "expected_quantity_filled": "0.5",
+        "expected_base_asset_balance": "1.5",
+        "expected_quote_asset_balance": "17500"
+    },
+    {
+        "id": "test_buy_limit_part_fill_exact_price",
+        "order_quantity": "0.5",
+        "order_side": "buy",
+        "order_price": "100000",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "60000",
+        "init_asks": [
+            ["110000", "1"]
+        ],
+        "init_bids": [
+            ["90000", "1"]
+        ],
+        "test_asks": [
+            ["100000", "0.1"],
+            ["110000", "0"]
+        ],
+        "test_bids": [
+            ["80000", "1"],
+            ["90000", "0"]
+        ],
+        "expected_status_after_place": "pending",
+        "expected_status_after_test_quotes": "pending",
+        "expected_quantity_filled": "0.1",
+        "expected_base_asset_balance": "1.1",
+        "expected_quote_asset_balance": "50000"
+    },
+    {
+        "id": "test_buy_limit_part_fill_better_price",
+        "order_quantity": "0.5",
+        "order_side": "buy",
+        "order_price": "100000",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "60000",
+        "init_asks": [
+            ["110000", "1"]
+        ],
+        "init_bids": [
+            ["90000", "1"]
+        ],
+        "test_asks": [
+            ["90000", "0.1"],
+            ["110000", "0"]
+        ],
+        "test_bids": [
+            ["70000", "1"],
+            ["90000", "0"]
+        ],
+        "expected_status_after_place": "pending",
+        "expected_status_after_test_quotes": "pending",
+        "expected_quantity_filled": "0.1",
+        "expected_base_asset_balance": "1.1",
+        "expected_quote_asset_balance": "51000"
+    },
+    {
+        "id": "test_buy_limit_part_fill_exact_price_mul_lvls",
+        "order_quantity": "1",
+        "order_side": "buy",
+        "order_price": "100000",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "60000",
+        "init_asks": [
+            ["110000", "1"]
+        ],
+        "init_bids": [
+            ["90000", "1"]
+        ],
+        "test_asks": [
+            ["100000", "0.25"],
+            ["90000", "0.25"],
+            ["110000", "0"]
+        ],
+        "test_bids": [
+            ["70000", "1"],
+            ["90000", "0"]
+        ],
+        "expected_status_after_place": "pending",
+        "expected_status_after_test_quotes": "pending",
+        "expected_quantity_filled": "0.5",
+        "expected_base_asset_balance": "1.5",
+        "expected_quote_asset_balance": "12500"
+    },
+    {
+        "id": "test_buy_limit_part_fill_better_price_mul_lvls",
+        "order_quantity": "1",
+        "order_side": "buy",
+        "order_price": "100000",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "60000",
+        "init_asks": [
+            ["110000", "1"]
+        ],
+        "init_bids": [
+            ["90000", "1"]
+        ],
+        "test_asks": [
+            ["90000", "0.25"],
+            ["80000", "0.25"],
+            ["110000", "0"]
+        ],
+        "test_bids": [
+            ["70000", "1"],
+            ["90000", "0"]
+        ],
+        "expected_status_after_place": "pending",
+        "expected_status_after_test_quotes": "pending",
+        "expected_quantity_filled": "0.5",
+        "expected_base_asset_balance": "1.5",
+        "expected_quote_asset_balance": "17500"
+    },
+    {
+        "id": "test_sell_limit_trigger_exact_price",
+        "order_quantity": "0.5",
+        "order_side": "sell",
+        "order_price": "100000",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "10000",
+        "init_asks": [
+            ["110000", "1"]
+        ],
+        "init_bids": [
+            ["90000", "1"]
+        ],
+        "test_asks": [],
+        "test_bids": [
+            ["100000", "1"],
+            ["90000", "0"]
+        ],
+        "expected_status_after_place": "pending",
+        "expected_status_after_test_quotes": "filled",
+        "expected_quantity_filled": "0.5",
+        "expected_base_asset_balance": "0.5",
+        "expected_quote_asset_balance": "60000"
+    },
+    {
+        "id": "test_sell_limit_trigger_better_price",
+        "order_quantity": "0.5",
+        "order_side": "sell",
+        "order_price": "100000",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "10000",
+        "init_asks": [
+            ["120000", "1"]
+        ],
+        "init_bids": [
+            ["90000", "1"]
+        ],
+        "test_asks": [
+        ],
+        "test_bids": [
+            ["110000", "1"],
+            ["90000", "0"]
+        ],
+        "expected_status_after_place": "pending",
+        "expected_status_after_test_quotes": "filled",
+        "expected_quantity_filled": "0.5",
+        "expected_base_asset_balance": "0.5",
+        "expected_quote_asset_balance": "65000"
+    },
+    {
+        "id": "test_sell_limit_trigger_exact_price_mul_lvls",
+        "order_quantity": "0.5",
+        "order_side": "sell",
+        "order_price": "100000",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "10000",
+        "init_asks": [
+            ["110000", "1"]
+        ],
+        "init_bids": [
+            ["90000", "1"]
+        ],
+        "test_asks": [
+            ["130000", "1"],
+            ["110000", "0"]
+        ],
+        "test_bids": [
+            ["110000", "0.25"],
+            ["100000", "0.25"],
+            ["90000", "0"]
+        ],
+        "expected_status_after_place": "pending",
+        "expected_status_after_test_quotes": "filled",
+        "expected_quantity_filled": "0.5",
+        "expected_base_asset_balance": "0.5",
+        "expected_quote_asset_balance": "62500"
+    },
+    {
+        "id": "test_sell_limit_trigger_better_price_mul_lvls",
+        "order_quantity": "0.5",
+        "order_side": "sell",
+        "order_price": "100000",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "10000",
+        "init_asks": [
+            ["110000", "1"]
+        ],
+        "init_bids": [
+            ["90000", "1"]
+        ],
+        "test_asks": [
+            ["130000", "1"],
+            ["110000", "0"]
+        ],
+        "test_bids": [
+            ["120000", "0.25"],
+            ["110000", "0.25"],
+            ["90000", "0"]
+        ],
+        "expected_status_after_place": "pending",
+        "expected_status_after_test_quotes": "filled",
+        "expected_quantity_filled": "0.5",
+        "expected_base_asset_balance": "0.5",
+        "expected_quote_asset_balance": "67500"
+    },
+    {
+        "id": "test_sell_limit_part_fill_exact_price",
+        "order_quantity": "0.5",
+        "order_side": "sell",
+        "order_price": "100000",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "10000",
+        "init_asks": [
+            ["110000", "1"]
+        ],
+        "init_bids": [
+            ["90000", "1"]
+        ],
+        "test_asks": [
+        ],
+        "test_bids": [
+            ["100000", "0.1"],
+            ["90000", "0"]
+        ],
+        "expected_status_after_place": "pending",
+        "expected_status_after_test_quotes": "pending",
+        "expected_quantity_filled": "0.1",
+        "expected_base_asset_balance": "0.9",
+        "expected_quote_asset_balance": "20000"
+    },
+    {
+        "id": "test_sell_limit_part_fill_better_price",
+        "order_quantity": "0.5",
+        "order_side": "sell",
+        "order_price": "100000",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "10000",
+        "init_asks": [
+            ["120000", "1"]
+        ],
+        "init_bids": [
+            ["90000", "1"]
+        ],
+        "test_asks": [
+        ],
+        "test_bids": [
+            ["110000", "0.1"],
+            ["90000", "0"]
+        ],
+        "expected_status_after_place": "pending",
+        "expected_status_after_test_quotes": "pending",
+        "expected_quantity_filled": "0.1",
+        "expected_base_asset_balance": "0.9",
+        "expected_quote_asset_balance": "21000"
+    },
+    {
+        "id": "test_sell_limit_part_fill_exact_price_mul_lvls",
+        "order_quantity": "1",
+        "order_side": "sell",
+        "order_price": "100000",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "10000",
+        "init_asks": [
+            ["130000", "1"]
+        ],
+        "init_bids": [
+            ["90000", "1"]
+        ],
+        "test_asks": [
+        ],
+        "test_bids": [
+            ["110000", "0.25"],
+            ["100000", "0.25"],
+            ["90000", "0"]
+        ],
+        "expected_status_after_place": "pending",
+        "expected_status_after_test_quotes": "pending",
+        "expected_quantity_filled": "0.5",
+        "expected_base_asset_balance": "0.5",
+        "expected_quote_asset_balance": "62500"
+    },
+    {
+        "id": "test_sell_limit_part_fill_better_price_mul_lvls",
+        "order_quantity": "1",
+        "order_side": "sell",
+        "order_price": "100000",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "10000",
+        "init_asks": [
+            ["130000", "1"]
+        ],
+        "init_bids": [
+            ["90000", "1"]
+        ],
+        "test_asks": [
+        ],
+        "test_bids": [
+            ["120000", "0.25"],
+            ["110000", "0.25"],
+            ["90000", "0"]
+        ],
+        "expected_status_after_place": "pending",
+        "expected_status_after_test_quotes": "pending",
+        "expected_quantity_filled": "0.5",
+        "expected_base_asset_balance": "0.5",
+        "expected_quote_asset_balance": "67500"
+    }
+]

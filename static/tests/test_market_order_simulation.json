@@ -1,0 +1,142 @@
+[
+    {
+        "id": "test_buy_order_eat_one_lvl",
+        "order_quantity": "0.1",
+        "order_side": "buy",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "10000",
+        "asks": [
+            ["100000", "1"]
+        ],
+        "bids": [
+            ["90000", "1"]
+        ],
+        "expected_status": "filled",
+        "expected_quantity_filled": "0.1",
+        "expected_base_asset_balance": "1.1",
+        "expected_quote_asset_balance": "0"
+    },
+    {
+        "id": "test_buy_order_eat_mul_lvl",
+        "order_quantity": "2",
+        "order_side": "buy",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "201000",
+        "asks": [
+            ["101000", "1"],
+            ["100000", "1"]
+        ],
+        "bids": [
+            ["90000", "1"]
+        ],
+        "expected_status": "filled",
+        "expected_quantity_filled": "2",
+        "expected_base_asset_balance": "3",
+        "expected_quote_asset_balance": "0"
+    },
+    {
+        "id": "test_buy_order_eat_one_lvl_insuff_liquidity",
+        "order_quantity": "0.4",
+        "order_side": "buy",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "20000",
+        "asks": [
+            ["100000", "0.2"]
+        ],
+        "bids": [
+            ["90000", "1"]
+        ],
+        "expected_status": "pending",
+        "expected_quantity_filled": "0.2",
+        "expected_base_asset_balance": "1.2",
+        "expected_quote_asset_balance": "0"
+    },
+    {
+        "id": "test_buy_order_eat_mul_lvl_insuff_liquidity",
+        "order_quantity": "0.4",
+        "order_side": "buy",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "20100",
+        "asks": [
+            ["101000", "0.1"],
+            ["100000", "0.1"]
+        ],
+        "bids": [
+            ["90000", "1"]
+        ],
+        "expected_status": "pending",
+        "expected_quantity_filled": "0.2",
+        "expected_base_asset_balance": "1.2",
+        "expected_quote_asset_balance": "0"
+    },
+    {
+        "id": "test_sell_order_eat_one_lvl",
+        "order_quantity": "0.1",
+        "order_side": "sell",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "10000",
+        "asks": [
+            ["100000", "1"]
+        ],
+        "bids": [
+            ["90000", "1"]
+        ],
+        "expected_status": "filled",
+        "expected_quantity_filled": "0.1",
+        "expected_base_asset_balance": "0.9",
+        "expected_quote_asset_balance": "19000"
+    },
+    {
+        "id": "test_sell_order_eat_mul_lvl",
+        "order_quantity": "2",
+        "order_side": "sell",
+        "init_base_asset_balance": "3",
+        "init_quote_asset_balance": "10000",
+        "asks": [
+            ["100000", "1"]
+        ],
+        "bids": [
+            ["90000", "1"],
+            ["80000", "1"]
+        ],
+        "expected_status": "filled",
+        "expected_quantity_filled": "2",
+        "expected_base_asset_balance": "1",
+        "expected_quote_asset_balance": "180000"
+    },
+    {
+        "id": "test_sell_order_eat_one_lvl_insuff_liquidity",
+        "order_quantity": "0.4",
+        "order_side": "sell",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "20000",
+        "asks": [
+            ["100000", "1"]
+        ],
+        "bids": [
+            ["90000", "0.2"]
+        ],
+        "expected_status": "pending",
+        "expected_quantity_filled": "0.2",
+        "expected_base_asset_balance": "0.8",
+        "expected_quote_asset_balance": "38000"
+    },
+    {
+        "id": "test_sell_order_eat_mul_lvl_insuff_liquidity",
+        "order_quantity": "0.4",
+        "order_side": "sell",
+        "init_base_asset_balance": "1",
+        "init_quote_asset_balance": "20000",
+        "asks": [
+            ["100000", "1"]
+        ],
+        "bids": [
+            ["90000", "0.1"],
+            ["80000", "0.1"]
+        ],
+        "expected_status": "pending",
+        "expected_quantity_filled": "0.2",
+        "expected_base_asset_balance": "0.8",
+        "expected_quote_asset_balance": "37000"
+    }
+]
